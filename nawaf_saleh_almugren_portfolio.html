@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nawaf Saleh Almugren — Computer Science Student</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono & Playfair Display for Editorial Italics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        serifItalic: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#050811',
+                        navyCard: '#0c1222',
+                        cyanGlow: '#38bdf8',
+                        indigoGlow: '#6366f1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Obsidian & Cyber Glassmorphism Styling */
+        body {
+            background-color: #050811;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Mesh Background */
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
+                radial-gradient(at 85% 25%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(56, 189, 248, 0.08) 0px, transparent 50%);
+        }
+
+        /* Subtle Technical Grid Overlay */
+        .bg-grid-pattern {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: rgba(12, 18, 34, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.12), 0 0 20px rgba(99, 102, 241, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Editorial Gradient Accent Text */
+        .accent-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Infinite Seamless Marquee */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        /* Reveal on Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulse Glow */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .glow-orb {
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-mesh bg-grid-pattern antialiased selection:bg-sky-400/30 selection:text-sky-200">
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="glass-card border-sky-400/40 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium text-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Sticky Glassmorphic Navbar -->
+    <header class="fixed top-0 inset-x-0 z-40 border-b border-white/[0.06] bg-[#050811]/80 backdrop-blur-xl">
+        <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo / Monogram -->
+            <a href="#" class="group flex items-center gap-2.5 focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 p-[1px] shadow-lg shadow-sky-500/20">
+                    <div class="w-full h-full bg-[#050811] rounded-[11px] flex items-center justify-center font-bold text-lg tracking-tight text-white group-hover:bg-transparent transition-colors duration-300">
+                        NA<span class="text-sky-400 group-hover:text-white">.</span>
+                    </div>
+                </div>
+                <span class="hidden sm:inline-block font-semibold tracking-tight text-slate-200 group-hover:text-white transition-colors">
+                    Nawaf Almugren
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#about" class="hover:text-sky-400 transition-colors">About</a>
+                <a href="#education" class="hover:text-sky-400 transition-colors">Education</a>
+                <a href="#skills" class="hover:text-sky-400 transition-colors">Skills</a>
+                <a href="#contact" class="hover:text-sky-400 transition-colors">Contact</a>
+            </div>
+
+            <!-- Right Action: Direct GitHub Link + Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="https://github.com/NawafCSS" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/50 text-sm font-medium text-white transition-all duration-300 shadow-sm">
+                    <i class="fa-brands fa-github text-base text-sky-400"></i>
+                    <span>GitHub</span>
+                    <span class="text-xs text-slate-400">↗</span>
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                        class="md:hidden p-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-slate-300 hover:text-white focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.06] bg-[#070b17]/95 backdrop-blur-2xl px-6 py-5 space-y-3">
+            <a href="#about" class="mobile-link block py-2.5 px-3 rounded-xl text-slate-300 hover:text-sky-400 hover:bg-white/[0.04] font-medium transition">01 · About</a>
+            <a href="#education" class="mobile-link block py-2.5 px-3 rounded-xl text-slate-300 hover:text-sky-400 hover:bg-white/[0.04] font-medium transition">02 · Education</a>
+            <a href="#skills" class="mobile-link block py-2.5 px-3 rounded-xl text-slate-300 hover:text-sky-400 hover:bg-white/[0.04] font-medium transition">03 · Skills</a>
+            <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-xl text-slate-300 hover:text-sky-400 hover:bg-white/[0.04] font-medium transition">04 · Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8 max-w-6xl mx-auto">
+            <!-- Decorative Glow Orbs -->
+            <div class="glow-orb pointer-events-none absolute -top-10 left-10 w-72 h-72 bg-sky-500/15 rounded-full blur-[110px]"></div>
+            <div class="glow-orb pointer-events-none absolute top-28 right-6 w-80 h-80 bg-indigo-600/15 rounded-full blur-[120px]"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Left Editorial Content -->
+                <div class="lg:col-span-7 space-y-7">
+                    <!-- Status Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs sm:text-sm font-medium tracking-wide">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+                        </span>
+                        Computer Science &amp; Cybersecurity Enthusiast • Open to Opportunities
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                        Computer Science <span class="accent-italic font-bold pr-1">Student.</span>
+                    </h1>
+
+                    <!-- Intro Paragraph -->
+                    <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl font-normal">
+                        I'm <strong class="text-white font-semibold">Nawaf Saleh Almugren</strong>, a <strong class="text-sky-300 font-medium">5th Semester</strong> Computer Science student at <strong class="text-white font-semibold">Shaqra University</strong> training in white-hat cybersecurity and software engineering. I build reliable systems, secure web applications, and clean software solutions.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#skills"
+                           class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-sky-500/25 transition-all duration-300 hover:-translate-y-0.5">
+                            <span>Skills &amp; Courses</span>
+                            <span>↓</span>
+                        </a>
+
+                        <a href="#contact"
+                           class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl glass-card text-white hover:text-sky-300 font-semibold text-sm sm:text-base">
+                            <i class="fa-regular fa-paper-plane text-base text-sky-400"></i>
+                            <span>Interested? Connect</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Terminal / Cyber Developer ID Spotlight Card -->
+                <div class="lg:col-span-5 relative">
+                    <!-- Floating Badge 1: Top Right -->
+                    <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl glass-card border-sky-400/30 shadow-xl absolute -top-5 -right-3 z-20 animate-bounce" style="animation-duration: 4.5s;">
+                        <div class="w-8 h-8 rounded-lg bg-sky-400/15 flex items-center justify-center text-sky-400">
+                            <i class="fa-solid fa-laptop-code text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-white leading-none">B.Sc. CS</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Shaqra University</p>
+                        </div>
+                    </div>
+
+                    <!-- Main Spotlight Terminal Card -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden border-white/10 shadow-2xl">
+                        <!-- Top Window Controls -->
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.07]">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-terminal text-sky-400"></i> nawaf@cs-sec:~
+                            </span>
+                        </div>
+
+                        <!-- Developer Profile Header inside Card -->
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl p-[2px] bg-gradient-to-br from-sky-400 via-indigo-500 to-purple-500 shadow-lg shadow-sky-500/25 shrink-0">
+                                <div class="w-full h-full rounded-[14px] overflow-hidden bg-[#050811] relative">
+                                    <img
+                                        src="GEM_PHOTO_F3989C8E-A56D-42FC-AB18-E52AC81147F6_L0_001_recent_photo_FB8AEF1D-FBD0-407B-A8C1-6DB8F2DD2B95.jpg"
+                                        alt="Nawaf Saleh Almugren"
+                                        style="object-fit: cover; object-position: 54% 38%; transform: scale(2.85); transform-origin: 54% 38%;"
+                                        class="w-full h-full transition-transform duration-500 hover:scale-[3.0]"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                    />
+                                    <div style="display:none;" class="w-full h-full items-center justify-center text-xl font-bold text-sky-300 font-mono bg-gradient-to-br from-sky-400/20 to-indigo-500/20">
+                                        NA
+                                    </div>
+                                </div>
+                                <span title="Available" class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#050811]"></span>
+                            </div>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Nawaf S. Almugren</h2>
+                                <p class="text-xs text-slate-400 mt-0.5">Computer Science • Shaqra University</p>
+                                <a href="https://github.com/NawafCSS" target="_blank" rel="noopener noreferrer"
+                                   class="font-mono text-xs text-sky-400 hover:underline flex items-center gap-1 mt-1">
+                                    <span>@NawafCSS</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Simulated Live Code Snippet -->
+                        <div class="bg-[#050811]/90 rounded-2xl p-4 font-mono text-xs sm:text-[13px] leading-relaxed border border-white/[0.06] space-y-1.5 text-slate-300">
+                            <div><span class="text-indigo-400">const</span> <span class="text-sky-300">developer</span> = {</div>
+                            <div class="pl-4"><span class="text-slate-400">university:</span> <span class="text-emerald-300">"Shaqra University"</span>,</div>
+                            <div class="pl-4"><span class="text-slate-400">semester:</span> <span class="text-amber-300">"5th Semester (B.Sc. CS)"</span>,</div>
+                            <div class="pl-4"><span class="text-slate-400">stack:</span> [<span class="text-sky-300">"Python"</span>, <span class="text-sky-300">"Java"</span>, <span class="text-sky-300">"SQL"</span>, <span class="text-sky-300">"JS"</span>],</div>
+                            <div class="pl-4"><span class="text-slate-400">github:</span> <span class="text-indigo-300">"github.com/NawafCSS"</span></div>
+                            <div>};</div>
+                        </div>
+
+                        <!-- Card Bottom Status Bar -->
+                        <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
+                            <span class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-indigo-400"></i> White-Hat Track
+                            </span>
+                            <span class="font-mono text-sky-400">STATUS: READY</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge 2: Bottom Left -->
+                    <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl glass-card border-indigo-400/30 shadow-xl absolute -bottom-5 -left-4 z-20">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400">
+                            <i class="fa-solid fa-user-shield text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-white leading-none">White Hat</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Cybersecurity Track</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATED MARQUEE TICKER STRIP -->
+        <div class="marquee-wrapper relative py-5 border-y border-white/[0.07] bg-[#080d1a]/90 overflow-hidden select-none">
+            <div class="animate-marquee flex items-center gap-8 text-sm sm:text-base font-medium tracking-wide text-slate-300">
+                <!-- Group 1 -->
+                <span class="whitespace-nowrap">Computer Science</span>
+                <span class="text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]">✦</span>
+                <span class="whitespace-nowrap">Object-Oriented Programming</span>
+                <span class="text-indigo-400 drop-shadow-[0_0_8px_rgba(99,102,241,0.8)]">✦</span>
+                <span class="whitespace-nowrap">White-Hat Cybersecurity</span>
+                <span class="text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]">✦</span>
+                <span class="whitespace-nowrap">Full-Stack Web</span>
+                <span class="text-indigo-400 drop-shadow-[0_0_8px_rgba(99,102,241,0.8)]">✦</span>
+                <span class="whitespace-nowrap">Database Systems &amp; SQL</span>
+                <span class="text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]">✦</span>
+                <span class="whitespace-nowrap">Python &amp; Java</span>
+                <span class="text-indigo-400 drop-shadow-[0_0_8px_rgba(99,102,241,0.8)]">✦</span>
+
+                <!-- Group 2 (Seamless Loop Duplicate) -->
+                <span class="whitespace-nowrap">Computer Science</span>
+                <span class="text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]">✦</span>
+                <span class="whitespace-nowrap">Object-Oriented Programming</span>
+                <span class="text-indigo-400 drop-shadow-[0_0_8px_rgba(99,102,241,0.8)]">✦</span>
+                <span class="whitespace-nowrap">White-Hat Cybersecurity</span>
+                <span class="text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]">✦</span>
+                <span class="whitespace-nowrap">Full-Stack Web</span>
+                <span class="text-indigo-400 drop-shadow-[0_0_8px_rgba(99,102,241,0.8)]">✦</span>
+                <span class="whitespace-nowrap">Database Systems &amp; SQL</span>
+                <span class="text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]">✦</span>
+                <span class="whitespace-nowrap">Python &amp; Java</span>
+                <span class="text-indigo-400 drop-shadow-[0_0_8px_rgba(99,102,241,0.8)]">✦</span>
+            </div>
+        </div>
+
+        <!-- SECTION 01 — ABOUT ME -->
+        <section id="about" class="reveal py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+            <div class="space-y-4 mb-12">
+                <p class="font-mono text-xs sm:text-sm tracking-[0.2em] text-sky-400 uppercase font-semibold">
+                    01 — ABOUT ME
+                </p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white max-w-3xl leading-tight">
+                    Understanding how systems work—and securing &amp; building them <span class="accent-italic">smarter.</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Bio Paragraphs -->
+                <div class="lg:col-span-6 space-y-5 text-slate-300 text-base sm:text-lg leading-relaxed">
+                    <p>
+                        I am currently pursuing a Bachelor's degree in <strong class="text-white font-semibold">Computer Science</strong> at <strong class="text-sky-300 font-medium">Shaqra University</strong>. My academic and practical work sits at the intersection of software development, structured data, and defensive engineering.
+                    </p>
+                    <p>
+                        Beyond building object-oriented Java applications, designing relational SQL architectures, and developing responsive web interfaces, I am actively training as a <strong class="text-white font-semibold">white-hat cybersecurity specialist</strong>—learning how vulnerabilities arise so I can engineer resilient software from day one.
+                    </p>
+                    <p>
+                        Alongside technical problem-solving, I value <strong class="text-indigo-300 font-medium">technical leadership and public speaking</strong>, translating complex engineering concepts into clear, actionable ideas for teams and audiences.
+                    </p>
+                </div>
+
+                <!-- 4-Card Metrics Grid -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- Metric 1 -->
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-4">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">B.Sc. CS</h3>
+                            <p class="text-sm text-slate-400 mt-1">Computer Science Major</p>
+                        </div>
+                    </div>
+
+                    <!-- Metric 2 -->
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/20 flex items-center justify-center text-indigo-400 mb-4">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">8+</h3>
+                            <p class="text-sm text-slate-400 mt-1">Core Technologies &amp; Languages</p>
+                        </div>
+                    </div>
+
+                    <!-- Metric 3 -->
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-4">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">White Hat</h3>
+                            <p class="text-sm text-slate-400 mt-1">Cybersecurity Track</p>
+                        </div>
+                    </div>
+
+                    <!-- Metric 4 -->
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/20 flex items-center justify-center text-indigo-400 mb-4">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Cisco &amp; Oracle</h3>
+                            <p class="text-sm text-slate-400 mt-1">Hands-on Coursework</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02 — EDUCATION & FOCUS -->
+        <section id="education" class="reveal py-24 px-5 sm:px-8 max-w-6xl mx-auto border-t border-white/[0.06]">
+            <div class="space-y-4 mb-12">
+                <p class="font-mono text-xs sm:text-sm tracking-[0.2em] text-sky-400 uppercase font-semibold">
+                    02 — EDUCATION
+                </p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+                    Academic background &amp; <span class="accent-italic">current semester.</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Card 1: University -->
+                <article class="glass-card rounded-3xl p-7 sm:p-9 relative overflow-hidden group border-sky-400/20">
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <span class="px-3.5 py-1.5 rounded-full bg-sky-400/15 border border-sky-400/30 font-mono text-xs font-semibold text-sky-300">
+                            5TH SEMESTER • CURRENT
+                        </span>
+                        <div class="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mb-1.5">Shaqra University</h3>
+                    <p class="text-sky-400 font-semibold text-sm sm:text-base mb-4">
+                        Bachelor of Science in Computer Science — 5th Semester
+                    </p>
+                    <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed">
+                        Currently advancing through the 5th Semester with a focus on software engineering, algorithms, data structures, and relational database systems.
+                    </p>
+                </article>
+
+                <!-- Card 2: Specialized Track -->
+                <article class="glass-card rounded-3xl p-7 sm:p-9 relative overflow-hidden group">
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <span class="px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/25 font-mono text-xs font-semibold text-indigo-300">
+                            SPECIALIZED TRACK
+                        </span>
+                        <div class="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-secret text-lg"></i>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-1.5">Cybersecurity &amp; Web Engineering</h3>
+                    <p class="text-indigo-400 font-medium text-sm sm:text-base mb-4">
+                        White-Hat Security &amp; Full-Stack Development
+                    </p>
+                    <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed">
+                        Practical training in vulnerability analysis (including SQL injection defense), Git version-control workflows, and modern responsive web applications.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 03 — SKILLS & COMPLETED COURSES -->
+        <section id="skills" class="reveal py-24 px-5 sm:px-8 max-w-6xl mx-auto border-t border-white/[0.06]">
+            <div class="space-y-4 mb-12">
+                <p class="font-mono text-xs sm:text-sm tracking-[0.2em] text-sky-400 uppercase font-semibold">
+                    03 — SKILLS &amp; COMPLETED COURSES
+                </p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+                    Technical stack &amp; <span class="accent-italic">completed courses.</span>
+                </h2>
+            </div>
+
+            <!-- 3 Structured Bento Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7">
+                <!-- Bento 01: Programming & Web -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold tracking-wider text-sky-400 uppercase">01 · Programming &amp; Web</span>
+                            <i class="fa-solid fa-laptop-code text-slate-500"></i>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-sky-400/15 border border-white/10 hover:border-sky-400/40 text-sm text-slate-200 transition">Python</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-sky-400/15 border border-white/10 hover:border-sky-400/40 text-sm text-slate-200 transition">Java</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-sky-400/15 border border-white/10 hover:border-sky-400/40 text-sm text-slate-200 transition">SQL</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-sky-400/15 border border-white/10 hover:border-sky-400/40 text-sm text-slate-200 transition">HTML</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-sky-400/15 border border-white/10 hover:border-sky-400/40 text-sm text-slate-200 transition">CSS</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-sky-400/15 border border-white/10 hover:border-sky-400/40 text-sm text-slate-200 transition">JavaScript</span>
+                        </div>
+                    </div>
+                    <p class="mt-8 pt-4 border-t border-white/[0.06] text-xs text-slate-400 font-mono">
+                        Clean syntax, object-oriented design &amp; responsive UI.
+                    </p>
+                </div>
+
+                <!-- Bento 02: Core Domains & Security -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold tracking-wider text-indigo-400 uppercase">02 · Core Domains &amp; Security</span>
+                            <i class="fa-solid fa-network-wired text-slate-500"></i>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 text-sm text-slate-200 transition">Software Engineering</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 text-sm text-slate-200 transition">Object-Oriented Design</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 text-sm text-slate-200 transition">Cybersecurity (White Hat)</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 text-sm text-slate-200 transition">Relational Databases</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 text-sm text-slate-200 transition">Git &amp; GitHub</span>
+                        </div>
+                    </div>
+                    <p class="mt-8 pt-4 border-t border-white/[0.06] text-xs text-slate-400 font-mono">
+                        Scalable software backed by hardened architectures.
+                    </p>
+                </div>
+
+                <!-- Bento 03: Completed Courses -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between border-sky-400/20">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold tracking-wider text-sky-400 uppercase">03 · Completed Courses</span>
+                            <i class="fa-solid fa-certificate text-sky-400"></i>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-sky-400/40 transition">
+                                <span class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <span class="text-sm font-medium text-slate-100">Database Course</span>
+                            </li>
+                            <li class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-sky-400/40 transition">
+                                <span class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <span class="text-sm font-medium text-slate-100">Java fundamentals</span>
+                            </li>
+                            <li class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-sky-400/40 transition">
+                                <span class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <span class="text-sm font-medium text-slate-100">Java OOP</span>
+                            </li>
+                            <li class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-sky-400/40 transition">
+                                <span class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <span class="text-sm font-medium text-slate-100">Html Essentials</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <p class="mt-8 pt-4 border-t border-white/[0.06] text-xs text-slate-400 font-mono">
+                        Verified foundational coursework &amp; certifications.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT & COLLABORATION SECTION ("INTERESTED?") -->
+        <section id="contact" class="reveal py-24 px-5 sm:px-8 max-w-6xl mx-auto border-t border-white/[0.06]">
+            <div class="glass-card rounded-[2rem] p-8 sm:p-12 lg:p-14 relative overflow-hidden border-sky-400/20">
+                <!-- Background Accent Glow -->
+                <div class="pointer-events-none absolute -right-20 -bottom-20 w-80 h-80 bg-indigo-600/20 rounded-full blur-[90px]"></div>
+                <div class="pointer-events-none absolute -left-20 -top-20 w-72 h-72 bg-sky-400/15 rounded-full blur-[90px]"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 font-mono text-xs sm:text-sm tracking-[0.2em] text-sky-400 uppercase font-semibold">
+                            <span>GET IN TOUCH</span>
+                            <span class="text-slate-600">•</span>
+                            <span dir="rtl" class="font-sans tracking-normal text-indigo-300">تواصل معي</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+                            Interested? <span class="accent-italic">Let's connect.</span>
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                            Whether you're building a software project, looking for a cybersecurity-minded Computer Science student, or want to collaborate on web and database solutions, reach out directly via email, phone, or GitHub.
+                        </p>
+
+                        <!-- Action Links -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="mailto:Muqnawaf@gmail.com"
+                               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-sky-500/20 transition-all duration-300">
+                                <i class="fa-regular fa-envelope text-lg"></i>
+                                <span>Send an Email</span>
+                                <span>↗</span>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/nawaf-a-b11a4731a?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 hover:border-indigo-400/60 text-indigo-200 font-semibold text-sm sm:text-base transition">
+                                <i class="fa-brands fa-linkedin text-lg text-indigo-400"></i>
+                                <span>LinkedIn</span>
+                            </a>
+
+                            <a href="https://github.com/NawafCSS" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-sky-400/40 text-slate-200 font-medium text-sm sm:text-base transition">
+                                <i class="fa-brands fa-github text-lg text-sky-400"></i>
+                                <span>GitHub Profile</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Direct Contact Cards (Email, Phone, LinkedIn, GitHub) -->
+                    <div class="lg:col-span-5 space-y-3.5">
+                        <!-- Email Contact Card -->
+                        <div class="bg-[#050811]/85 border border-white/10 hover:border-sky-400/40 rounded-2xl p-4 flex items-center justify-between gap-3 transition group">
+                            <a href="mailto:Muqnawaf@gmail.com" class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <div class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-regular fa-envelope text-base"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Email Address</p>
+                                    <p class="text-sm sm:text-base font-semibold text-white truncate group-hover:text-sky-300 transition-colors">
+                                        Muqnawaf@gmail.com
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" onclick="copyText('Muqnawaf@gmail.com', 'Email address')"
+                                    title="Copy Email"
+                                    class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-slate-300 hover:text-sky-300 transition shrink-0 cursor-pointer">
+                                <i class="fa-regular fa-copy text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Phone / WhatsApp Contact Card -->
+                        <div class="bg-[#050811]/85 border border-white/10 hover:border-indigo-400/40 rounded-2xl p-4 flex items-center justify-between gap-3 transition group">
+                            <a href="tel:+966538642776" class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-phone text-base"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Phone / WhatsApp</p>
+                                    <p dir="ltr" class="text-sm sm:text-base font-semibold text-white truncate group-hover:text-indigo-300 transition-colors">
+                                        +966 538642776
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" onclick="copyText('+966 538642776', 'Phone number')"
+                                    title="Copy Phone Number"
+                                    class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-400/40 text-slate-300 hover:text-indigo-300 transition shrink-0 cursor-pointer">
+                                <i class="fa-regular fa-copy text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- GitHub Contact Card -->
+                        <div class="bg-[#050811]/85 border border-white/10 hover:border-sky-400/40 rounded-2xl p-4 flex items-center justify-between gap-3 transition group">
+                            <a href="https://github.com/NawafCSS" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-white shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-brands fa-github text-lg text-sky-400"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">GitHub Profile</p>
+                                    <p class="text-sm sm:text-base font-semibold text-white truncate group-hover:text-sky-300 transition-colors">
+                                        github.com/NawafCSS
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" onclick="copyText('https://github.com/NawafCSS', 'GitHub URL')"
+                                    title="Copy GitHub URL"
+                                    class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-slate-300 hover:text-sky-300 transition shrink-0 cursor-pointer">
+                                <i class="fa-regular fa-copy text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- LinkedIn Contact Card -->
+                        <div class="bg-[#050811]/85 border border-white/10 hover:border-indigo-400/40 rounded-2xl p-4 flex items-center justify-between gap-3 transition group">
+                            <a href="https://www.linkedin.com/in/nawaf-a-b11a4731a?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">LinkedIn Profile</p>
+                                    <p class="text-sm sm:text-base font-semibold text-white truncate group-hover:text-indigo-300 transition-colors">
+                                        linkedin.com/in/nawaf-a-b11a4731a
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" onclick="copyText('https://www.linkedin.com/in/nawaf-a-b11a4731a?utm_source=share_via&utm_content=profile&utm_medium=member_ios', 'LinkedIn URL')"
+                                    title="Copy LinkedIn URL"
+                                    class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-400/40 text-slate-300 hover:text-indigo-300 transition shrink-0 cursor-pointer">
+                                <i class="fa-regular fa-copy text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/[0.06] py-10 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="font-bold text-white">NA<span class="text-sky-400">.</span></span>
+                <span>© 2026 Nawaf Saleh Almugren</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+                <a href="mailto:Muqnawaf@gmail.com"
+                   class="inline-flex items-center gap-2 text-slate-300 hover:text-sky-400 transition">
+                    <i class="fa-regular fa-envelope text-sky-400"></i>
+                    <span>Muqnawaf@gmail.com</span>
+                </a>
+                <a href="tel:+966538642776" dir="ltr"
+                   class="inline-flex items-center gap-2 text-slate-300 hover:text-indigo-400 transition">
+                    <i class="fa-solid fa-phone text-indigo-400 text-xs"></i>
+                    <span>+966 538642776</span>
+                </a>
+                <a href="https://www.linkedin.com/in/nawaf-a-b11a4731a?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-slate-300 hover:text-indigo-400 transition">
+                    <i class="fa-brands fa-linkedin text-indigo-400"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/NawafCSS" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-slate-300 hover:text-sky-400 transition">
+                    <i class="fa-brands fa-github text-sky-400"></i>
+                    <span>GitHub (@NawafCSS)</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile Navigation Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Toast Notification Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+
+            toast.classList.remove('hidden');
+            // Trigger reflow for smooth transition
+            void toast.offsetWidth;
+            toast.classList.remove('translate-y-4', 'opacity-0');
+
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 3200);
+        }
+
+        // Copy Contact Info to Clipboard (iFrame safe)
+        function copyText(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied: ${text}`);
+            } catch (err) {
+                showToast(`${label}: ${text}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
